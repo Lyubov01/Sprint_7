@@ -1,6 +1,8 @@
 import requests
 import random
 import string
+from data.url import url, create_courier_endpoint
+
 
 TIMEOUT = 10 
 
@@ -22,7 +24,7 @@ def register_new_courier_and_return_login_password():
         "firstName": first_name
     }
 
-    response = requests.post('https://qa-scooter.praktikum-services.ru/api/v1/courier', data=payload, timeout=TIMEOUT)
+    response = requests.post(f"{url}{create_courier_endpoint}", data=payload, timeout=TIMEOUT)
 
     if response.status_code == 201:
         login_pass.append(login)
